@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package shop;
+
+option go_package = "github.com/zyfy29/flushbuy-proto/shop;shop";
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  map<string, string> headers = 1;
+}
+
+message GetTicketOrderRequest {
+  string cookie = 1;
+  string item_title = 2;
+  string item_id = 3; // use this if item_title is not provided
+}
+
+message TicketOrder {
+  bool is_refunding = 1;
+  int32 order_id = 2;
+  string order_sn = 3; // 250812-2-123456
+  string tickets_name = 4;
+  int32 seat_type = 5;
+  string seat_type_name = 6;
+  string order_amount = 7;
+  string refund_amount = 8;
+  string add_time = 9; // 2006-01-02 15:04:05
+  int32 order_status = 10;
+  string order_status_str = 11;
+  string details = 12;
+  string action = 13;
+  string row_class = 14;
+  bool enable_cancel = 15;
+  int32 integral = 16;
+  int32 upgrade = 17;
+  int32 order_movie_right = 18;
+}
+
+message GetTicketCodeRequest {
+  string cookie = 1;
+  string order_sn = 2;
+}
+
+message TicketCode {
+  string qrcode = 1;
+  bytes qrcode_image = 2;
+  string qrcode_ext = 3; // e.g., "png", "jpg", lowercase
+}
+
+service ShopService {
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc GetTicketOrder(GetTicketOrderRequest) returns (TicketOrder);
+  rpc GetTicketCode(GetTicketCodeRequest) returns (TicketCode);
+}
