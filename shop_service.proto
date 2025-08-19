@@ -51,8 +51,12 @@ message TicketCode {
   string qrcode_ext = 3; // e.g., "png", "jpg", lowercase
 }
 
+message TicketCodeResponse {
+  repeated TicketCode ticket_code = 1;
+}
+
 service ShopService {
   rpc Login(LoginRequest) returns (LoginResponse);
   rpc GetTicketOrder(GetTicketOrderRequest) returns (TicketOrder);
-  rpc GetTicketCode(GetTicketCodeRequest) returns (TicketCode);
+  rpc GetTicketCode(GetTicketCodeRequest) returns (TicketCodeResponse);
 }
