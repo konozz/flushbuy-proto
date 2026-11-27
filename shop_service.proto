@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package shop;
 
-option go_package = "github.com/zyfy29/flushbuy-proto/shop;shop";
+option go_package = "github.com/konozz/flushbuy-proto/shop;shop";
 
 message LoginRequest {
   string username = 1;
